@@ -1,0 +1,198 @@
+
+/* إعدادات الصفحة العامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0e0d16;
+    color: white;
+    min-height: 100vh;
+}
+
+/* رأس الصفحة */
+header {
+    background-color: #191a30;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 3px solid #ffc107;
+}
+
+header h2 {
+    color: #ffc107;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #999;
+}
+
+/* الحاوية الرئيسية */
+.container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+/* عنوان الإدخال وزر الإضافة */
+.task-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.task-input input {
+    flex: 1;
+    padding: 17px;
+    border: 2px solid #393447;
+    border-radius: 12px;
+    background-color: #191a30;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.task-input input:focus {
+    border-color: #ffc107;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+#addBtn {
+    background-color: #ffc107;
+    color: #17141c;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-weight: bold;
+}
+
+#addBtn:hover {
+    background-color: #e5a900;
+    transform: translateY(-2px);
+}
+
+/* أزرار التحكم والتصفية */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter {
+    background-color: #191a30;
+    color: #aaa;
+    border: 1px solid #393447;
+    padding: 10px 15px;
+    border-radius: 9px;
+}
+
+.filter:hover,
+.filter.active {
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+#deleteCompleted {
+    background-color: #29151d;
+    color: #ef5969;
+    border: 1px solid #54202c;
+    border-radius: 9px;
+    padding: 10px 13px;
+}
+
+/* قائمة المهام */
+#taskList {
+    list-style: none;
+}
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #191a30;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #393447;
+}
+
+/* المهمة المكتملة */
+#taskList li.completed span {
+    text-decoration: line-through;
+    color: #777;
+}
+
+/* رسالة عدم وجود مهام */
+#emptyMessage {
+    text-align: center;
+    color: #777;
+    margin: 60px 0;
+}
+
+/* عداد المهام */
+#remaining {
+    text-align: center;
+    color: #aaa;
+    margin-top: 40px;
+}
+
+#remaining span {
+    color: #ffc107;
+}
+
+/* تنسيق الشاشات الصغيرة */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .task-input input {
+        min-width: 0;
+    }
+}
+
+/* تنسيق مربع تحديد المهمة */
+#taskList input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ffc107;
+    cursor: pointer;
+}
+
+/* تنسيق زر حذف المهمة */
+#taskList li button {
+    background-color: #29151d;
+    color: #ef5969;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 7px;
+}
+
+#taskList li button:hover {
+    background-color: #54202c;
+}
+
+/* توزيع عناصر المهمة */
+#taskList li span {
+    flex: 1;
+    margin: 0 12px;
+}
